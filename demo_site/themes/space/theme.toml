@@ -1,0 +1,13 @@
+name = "space"
+description = "A minimal custom Zola theme for technical blogs."
+license = "MIT"
+homepage = "https://example.com"
+min_version = "0.19.0"
+
+[author]
+name = "Space"
+
+[original]
+name = "Space"
+homepage = "https://example.com"
+repo = "https://example.com"

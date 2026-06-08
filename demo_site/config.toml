@@ -1,0 +1,41 @@
+# The URL the site will be built for
+base_url = "https://example.com"
+title = "Space"
+theme = "space"
+description = "A structured personal space for notes, writing, and technical experiments."
+
+# Whether to automatically compile all Sass files in the sass directory
+compile_sass = true
+
+# Whether to build a search index to be used later on by a JavaScript library
+build_search_index = true
+
+taxonomies = [
+  { name = "tags" },
+  { name = "categories" }
+]
+
+[search]
+index_format = "fuse_json"
+
+[markdown]
+# Whether to do syntax highlighting
+# Theme can be customised by setting the `highlight_theme` variable to a theme supported by Zola
+highlight_code = false
+
+[extra]
+# Put all your custom variables here
+author = "Space"
+tagline = "A custom Zola theme for notes, research, and experiments."
+profile_name = "Space"
+profile_role = "Rust builder / note keeper"
+profile_bio = "Writing about systems, experiments, visual structure, and small technical decisions that shape larger projects."
+profile_initials = "SP"
+location = "Asia/Shanghai"
+github_url = "https://github.com/"
+x_url = "https://x.com/"
+email = "hello@example.com"
+site_meta_left = []
+site_meta_right = [
+  "Published with <a href=\"https://github.com/getzola/zola\" target=\"_blank\" rel=\"noreferrer\">Zola</a> / <a href=\"https://github.com/Synex93/Space\" target=\"_blank\" rel=\"noreferrer\">Space theme</a> ",
+]

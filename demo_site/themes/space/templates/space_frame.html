@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+
+{% block chrome %}{% endblock chrome %}
+
+{% block main_class %}site-main site-main--space{% endblock main_class %}
+
+{% block footer %}{% endblock footer %}
+
+{% block content %}
+  <section class="home-grid">
+    {% include "partials/space_left_rail.html" %}
+
+    <main class="main-column">
+      {% block center_content %}{% endblock center_content %}
+    </main>
+
+    {% include "partials/space_right_rail.html" %}
+  </section>
+{% endblock content %}

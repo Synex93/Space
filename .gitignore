@@ -1,0 +1,22 @@
+# Zola build output
+public/
+
+# Temporary files and local screenshots
+.tmp-codex-shots/
+tmp_*.png
+*.tmp
+*.bak
+
+# Editor and OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+.vscode/
+.idea/
+
+# Logs
+*.log
+
+# Dependency and cache directories
+node_modules/
+.cache/

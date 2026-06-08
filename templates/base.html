@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{% block title %}{{ config.title }}{% endblock title %}</title>
+  <meta name="description" content="{{ config.description | default(value=config.extra.tagline | default(value=config.title)) }}">
+  <link rel="stylesheet" href="{{ get_url(path='css/site.css') }}">
+</head>
+<body class="{% block body_class %}{% endblock body_class %}">
+  {% block chrome %}
+  <header class="site-header">
+    <div class="shell site-header__inner">
+      <div class="site-header__brand">
+        <a class="brand" href="{{ get_url(path='@/_index.md') }}">{{ config.title }}</a>
+        {% if config.extra and config.extra.tagline %}
+          <p class="site-header__tagline">{{ config.extra.tagline }}</p>
+        {% endif %}
+      </div>
+      <nav class="nav" aria-label="Primary">
+        <a href="{{ get_url(path='@/_index.md') }}">Home</a>
+        <a href="{{ get_url(path='@/archives/_index.md') }}">Archives</a>
+      </nav>
+    </div>
+  </header>
+  {% endblock chrome %}
+
+  <main class="{% block main_class %}shell site-main{% endblock main_class %}">
+    {% block content %}{% endblock content %}
+  </main>
+
+  {% block footer %}
+  <footer class="site-footer">
+    <div class="shell site-footer__inner">
+      <p>{{ config.title }}{% if config.extra and config.extra.tagline %} / {{ config.extra.tagline }}{% endif %}</p>
+    </div>
+  </footer>
+  {% endblock footer %}
+
+  <script src="{{ get_url(path='js/site-search.js') }}" defer></script>
+  {% block scripts %}{% endblock scripts %}
+</body>
+</html>

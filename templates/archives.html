@@ -1,0 +1,132 @@
+{% extends "space_frame.html" %}
+
+{% block title %}Archives | {{ config.title }}{% endblock title %}
+
+{% block body_class %}site-archives{% endblock body_class %}
+
+{% block center_content %}
+  {% set archive_section = get_section(path="_index.md") %}
+  {% set archive_tags = get_taxonomy(kind="tags") %}
+  {% set archive_categories = get_taxonomy(kind="categories") %}
+
+  <section class="archive-browser" data-archive-browser>
+    <header class="archive-browser__header">
+      <div>
+        <p class="eyebrow">ARCHIVE</p>
+        <h1>{{ section.title }}</h1>
+      </div>
+      <p class="archive-browser__summary" data-archive-status>All posts</p>
+    </header>
+
+    <div class="archive-browser__layout">
+      <aside class="archive-browser__filters" aria-label="Archive filters">
+        <section class="archive-group archive-group--categories">
+          <div class="archive-group__head">
+            <p class="panel-label">Categories</p>
+            {% if archive_categories %}
+              <span class="archive-group__count">{{ archive_categories.items | length }}</span>
+            {% endif %}
+          </div>
+
+          <div class="archive-list" role="list">
+            <button class="archive-filter is-active" type="button" data-filter-kind="all" data-filter-value="all" data-filter-label="All posts" aria-pressed="true">
+              <span class="archive-filter__name">All posts</span>
+              <span class="archive-filter__count">{{ archive_section.pages | length }}</span>
+            </button>
+
+            {% if archive_categories %}
+              {% for category in archive_categories.items %}
+                <button class="archive-filter" type="button" data-filter-kind="category" data-filter-value="{{ category.name | lower }}" data-filter-label="{{ category.name }}" aria-pressed="false">
+                  <span class="archive-filter__name">{{ category.name }}</span>
+                  <span class="archive-filter__count">{{ category.pages | length }}</span>
+                </button>
+              {% endfor %}
+            {% endif %}
+          </div>
+        </section>
+
+        <section class="archive-group archive-group--tags">
+          <div class="archive-group__head">
+            <p class="panel-label">Tags</p>
+            {% if archive_tags %}
+              <span class="archive-group__count">{{ archive_tags.items | length }}</span>
+            {% endif %}
+          </div>
+
+          <div class="archive-list archive-list--tags" role="list">
+            {% if archive_tags %}
+              {% for tag in archive_tags.items %}
+                <button class="archive-filter archive-filter--tag" type="button" data-filter-kind="tag" data-filter-value="{{ tag.name | lower }}" data-filter-label="#{{ tag.name }}" aria-pressed="false">
+                  <span class="archive-filter__name">#{{ tag.name }}</span>
+                  <span class="archive-filter__count">{{ tag.pages | length }}</span>
+                </button>
+              {% endfor %}
+            {% else %}
+              <p class="archive-group__empty">No tags yet.</p>
+            {% endif %}
+          </div>
+        </section>
+      </aside>
+
+      <section class="archive-browser__results" aria-label="Articles">
+        <div class="archive-results__head">
+          <p class="panel-label">Results</p>
+          <div class="archive-results__meta">
+            <p class="archive-results__count" data-archive-count>{{ archive_section.pages | length }} posts</p>
+            <p class="archive-results__page-status" data-archive-page-status>Page 1 / 1</p>
+          </div>
+        </div>
+
+        <div class="archive-results__body">
+          <div class="archive-results__list" data-archive-results>
+          {% for post in archive_section.pages %}
+            {% set primary_category = "uncategorized" %}
+            {% if post.taxonomies and post.taxonomies.categories and post.taxonomies.categories | length > 0 %}
+              {% set primary_category = post.taxonomies.categories[0] %}
+            {% endif %}
+            <article
+              class="archive-entry"
+              data-archive-entry
+              data-permalink="{{ post.permalink }}"
+              data-date="{% if post.date %}{{ post.date }}{% endif %}"
+              data-category="{{ primary_category | lower }}"
+              data-tags="{% if post.taxonomies and post.taxonomies.tags %}{% for tag in post.taxonomies.tags %}{{ tag | lower }}{% if not loop.last %}|{% endif %}{% endfor %}{% endif %}"
+            >
+              <div class="archive-entry__meta">
+                <p class="meta">{% if post.date %}{{ post.date }}{% else %}Undated{% endif %}</p>
+                <span class="chip">{{ primary_category }}</span>
+              </div>
+
+              <h2><a href="{{ post.permalink }}">{{ post.title }}</a></h2>
+
+              {% if post.description %}
+                <p class="archive-entry__copy">{{ post.description }}</p>
+              {% endif %}
+
+              {% if post.taxonomies and post.taxonomies.tags and post.taxonomies.tags | length > 0 %}
+                <div class="tag-row">
+                  {% for tag in post.taxonomies.tags %}
+                    <span class="chip chip--muted">#{{ tag }}</span>
+                  {% endfor %}
+                </div>
+              {% endif %}
+            </article>
+          {% endfor %}
+          </div>
+
+          <p class="archive-results__empty" data-archive-empty hidden>No articles match the current selection.</p>
+        </div>
+
+        <nav class="archive-results__pager" aria-label="Archive pagination" data-archive-pager>
+          <button class="pager-button" type="button" data-archive-prev>Prev</button>
+          <div class="archive-results__pages" data-archive-pages></div>
+          <button class="pager-button" type="button" data-archive-next>Next</button>
+        </nav>
+      </section>
+    </div>
+  </section>
+{% endblock center_content %}
+
+{% block scripts %}
+  <script src="{{ get_url(path='js/archive-browser.js') }}"></script>
+{% endblock scripts %}

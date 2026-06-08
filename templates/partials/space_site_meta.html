@@ -1,0 +1,9 @@
+{% if site_meta_items and site_meta_items | length > 0 %}
+  <div class="panel-block panel-block--site-meta">
+    <div class="site-meta-list" aria-label="Site metadata">
+      {% for item in site_meta_items %}
+        <span>{{ item | safe }}</span>
+      {% endfor %}
+    </div>
+  </div>
+{% endif %}

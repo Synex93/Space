@@ -1,0 +1,135 @@
+{% extends "space_frame.html" %}
+
+{% block title %}{{ config.title }}{% endblock title %}
+
+{% block body_class %}site-home{% endblock body_class %}
+
+{% block center_content %}
+  {% set root_section = get_section(path="_index.md") %}
+  {% set featured_pages = root_section.pages %}
+  {% set stats_tags = get_taxonomy(kind="tags") %}
+  {% set stats_categories = get_taxonomy(kind="categories") %}
+
+  {% if featured_pages | length > 0 %}
+  <section class="home-feature" aria-label="Featured posts">
+    <div class="feature-carousel" data-carousel>
+      <div class="feature-carousel__track">
+        {% for page in featured_pages %}
+          {% if loop.index <= 3 %}
+            <article class="feature-slide{% if loop.first %} is-active{% endif %}" data-slide>
+              <a class="feature-slide__content" href="{{ page.permalink }}" aria-label="Open {{ page.title }}">
+                <h1>{{ page.title }}</h1>
+
+                {% if page.description %}
+                  <p class="feature-slide__copy">{{ page.description }}</p>
+                {% endif %}
+
+                <div class="feature-slide__footer">
+                  <p class="meta">
+                    {% if page.date %}{{ page.date }}{% else %}Undated{% endif %}
+                    {% if page.taxonomies and page.taxonomies.categories and page.taxonomies.categories | length > 0 %}
+                      / {{ page.taxonomies.categories[0] }}
+                    {% endif %}
+                  </p>
+                </div>
+              </a>
+            </article>
+          {% endif %}
+        {% endfor %}
+      </div>
+
+      <div class="feature-carousel__controls" aria-label="Featured post navigation">
+        <div class="feature-carousel__dots">
+          {% for page in featured_pages %}
+            {% if loop.index <= 3 %}
+              <button
+                class="carousel-dot{% if loop.first %} is-active{% endif %}"
+                type="button"
+                aria-label="Go to featured post {{ loop.index }}"
+                data-carousel-dot
+              ></button>
+            {% endif %}
+          {% endfor %}
+        </div>
+      </div>
+    </div>
+  </section>
+  {% endif %}
+
+  <section class="home-stream" aria-label="Post stream">
+    <header class="home-stream__header">
+      <div>
+        <p class="panel-label">Journal</p>
+        <h2>Latest writing</h2>
+      </div>
+
+      <div class="home-stream__stats" aria-label="Site statistics">
+        <div class="stream-stat">
+          <strong>{{ featured_pages | length }}</strong>
+          <span>Posts</span>
+        </div>
+        <div class="stream-stat">
+          <strong>{% if stats_tags %}{{ stats_tags.items | length }}{% else %}0{% endif %}</strong>
+          <span>Tags</span>
+        </div>
+        <div class="stream-stat">
+          <strong>{% if stats_categories %}{{ stats_categories.items | length }}{% else %}0{% endif %}</strong>
+          <span>Categories</span>
+        </div>
+      </div>
+    </header>
+
+    <div class="stream-list">
+      {% for page in paginator.pages %}
+        <article class="stream-entry">
+          <div class="stream-entry__eyebrow">
+            <p class="meta">{% if page.date %}{{ page.date }}{% else %}Undated{% endif %}</p>
+            {% if page.taxonomies and page.taxonomies.categories and page.taxonomies.categories | length > 0 %}
+              <span class="chip">{{ page.taxonomies.categories[0] }}</span>
+            {% endif %}
+          </div>
+
+          <h3><a href="{{ page.permalink }}">{{ page.title }}</a></h3>
+
+          {% if page.description %}
+            <p class="stream-entry__copy">{{ page.description }}</p>
+          {% endif %}
+
+          <div class="stream-entry__footer">
+            {% if page.taxonomies and page.taxonomies.tags and page.taxonomies.tags | length > 0 %}
+              <div class="tag-row">
+                {% for tag in page.taxonomies.tags %}
+                  <span class="chip chip--muted">#{{ tag }}</span>
+                {% endfor %}
+              </div>
+            {% endif %}
+
+            <a class="stream-entry__link" href="{{ page.permalink }}">Read more</a>
+          </div>
+        </article>
+      {% endfor %}
+    </div>
+
+    {% if paginator.number_pagers > 1 %}
+      <nav class="home-pager" aria-label="Pagination">
+        {% if paginator.previous %}
+          <a class="pager-button" href="{{ paginator.previous }}">Previous</a>
+        {% else %}
+          <span class="pager-button is-disabled" aria-disabled="true">Previous</span>
+        {% endif %}
+
+        <p class="home-pager__status">Page {{ paginator.current_index }} / {{ paginator.number_pagers }}</p>
+
+        {% if paginator.next %}
+          <a class="pager-button" href="{{ paginator.next }}">Next</a>
+        {% else %}
+          <span class="pager-button is-disabled" aria-disabled="true">Next</span>
+        {% endif %}
+      </nav>
+    {% endif %}
+  </section>
+{% endblock center_content %}
+
+{% block scripts %}
+  <script src="{{ get_url(path='js/home.js') }}"></script>
+{% endblock scripts %}

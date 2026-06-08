@@ -1,0 +1,27 @@
+{% extends "space_frame.html" %}
+
+{% block title %}Taxonomies | {{ config.title }}{% endblock title %}
+
+{% block body_class %}site-taxonomy-list{% endblock body_class %}
+
+{% block center_content %}
+  <section class="page-intro">
+    <p class="eyebrow">TAXONOMIES</p>
+    <h1>Browse</h1>
+    <p class="intro-copy">Explore tags and categories across the site.</p>
+  </section>
+
+  <section class="stream-list" aria-label="Taxonomy terms">
+    {% for taxonomy in terms %}
+      <article class="stream-entry">
+        <div class="stream-entry__meta">
+          <p class="meta">{{ taxonomy.name | upper }}</p>
+          <p class="chip">{{ taxonomy.pages | length }} entries</p>
+        </div>
+
+        <h2><a href="{{ taxonomy.permalink }}">{{ taxonomy.name }}</a></h2>
+        <p class="stream-entry__copy">{{ taxonomy.pages | length }} entries in this collection.</p>
+      </article>
+    {% endfor %}
+  </section>
+{% endblock center_content %}

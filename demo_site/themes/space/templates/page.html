@@ -1,0 +1,25 @@
+{% extends "space_frame.html" %}
+
+{% block title %}{{ page.title }} | {{ config.title }}{% endblock title %}
+
+{% block body_class %}site-page{% endblock body_class %}
+
+{% block center_content %}
+  <article class="post-single">
+    <header class="post-single__header">
+      <p class="eyebrow">{{ page.extra.eyebrow | default(value="POST") }}</p>
+      <h1>{{ page.title }}</h1>
+      <p class="meta">
+        {% if page.date %}{{ page.date }}{% endif %}
+        {% if page.extra and page.extra.author %} / {{ page.extra.author }}{% endif %}
+      </p>
+      {% if page.description %}
+        <p class="intro-copy">{{ page.description }}</p>
+      {% endif %}
+    </header>
+
+    <div class="content prose">
+      {{ page.content | safe }}
+    </div>
+  </article>
+{% endblock center_content %}

@@ -1,0 +1,79 @@
+{% set stats_posts = get_section(path="_index.md") %}
+{% set stats_tags = get_taxonomy(kind="tags") %}
+{% set stats_categories = get_taxonomy(kind="categories") %}
+{% set stats_recent_posts = stats_posts.pages | slice(end=4) %}
+{% set site_meta_items = config.extra.site_meta_right | default(value=[]) %}
+
+<aside class="rail rail-right">
+  <div class="panel-block profile-card">
+    <p class="panel-label">Profile</p>
+    <div class="profile-head">
+      <div class="avatar" aria-hidden="true">{{ config.extra.profile_initials | default(value="SP") }}</div>
+      <div>
+        <h2 class="profile-name">{{ config.extra.profile_name | default(value=config.extra.author | default(value=config.title)) }}</h2>
+        {% if config.extra.profile_role %}
+          <p class="profile-role">{{ config.extra.profile_role }}</p>
+        {% endif %}
+      </div>
+    </div>
+    {% if config.extra.profile_bio %}
+      <p class="profile-bio">{{ config.extra.profile_bio }}</p>
+    {% endif %}
+    <div class="profile-meta">
+      {% if config.extra.location %}
+        <span>{{ config.extra.location }}</span>
+      {% endif %}
+      <span>{{ stats_posts.pages | length }} posts</span>
+    </div>
+  </div>
+
+  <div class="panel-block">
+    <p class="panel-label">Social</p>
+    <div class="social-list">
+      {% if config.extra.github_url %}
+        <a href="{{ config.extra.github_url }}" target="_blank" rel="noreferrer">GitHub</a>
+      {% endif %}
+      {% if config.extra.x_url %}
+        <a href="{{ config.extra.x_url }}" target="_blank" rel="noreferrer">X</a>
+      {% endif %}
+      {% if config.extra.email %}
+        <a href="mailto:{{ config.extra.email }}">Email</a>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="panel-block">
+    <p class="panel-label">Stats</p>
+    <div class="stats-stack">
+      <div class="stat-row">
+        <span>Posts</span>
+        <strong>{{ stats_posts.pages | length }}</strong>
+      </div>
+      <div class="stat-row">
+        <span>Tags</span>
+        <strong>{% if stats_tags %}{{ stats_tags.items | length }}{% else %}0{% endif %}</strong>
+      </div>
+      <div class="stat-row">
+        <span>Categories</span>
+        <strong>{% if stats_categories %}{{ stats_categories.items | length }}{% else %}0{% endif %}</strong>
+      </div>
+      <div class="stat-row">
+        <span>Recent</span>
+        <strong>{{ stats_recent_posts | length }}</strong>
+      </div>
+    </div>
+  </div>
+
+  {% if stats_tags and stats_tags.items | length > 0 %}
+    <div class="panel-block">
+      <p class="panel-label">Tag Index</p>
+      <div class="tag-cloud">
+        {% for term in stats_tags.items %}
+          <a class="chip chip--muted" href="{{ term.permalink }}">{{ term.name }}</a>
+        {% endfor %}
+      </div>
+    </div>
+  {% endif %}
+
+  {% include "partials/space_site_meta.html" %}
+</aside>

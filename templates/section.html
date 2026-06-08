@@ -1,0 +1,60 @@
+{% extends "space_frame.html" %}
+
+{% block title %}{{ section.title }} | {{ config.title }}{% endblock title %}
+
+{% block body_class %}site-section{% endblock body_class %}
+
+{% block center_content %}
+  <section class="page-intro">
+    <p class="eyebrow">SECTION</p>
+    <h1>{{ section.title }}</h1>
+    {% if section.content %}
+      <p class="intro-copy">{{ section.content | striptags }}</p>
+    {% endif %}
+  </section>
+
+  <section class="stream-list" aria-label="Section posts">
+    {% for page in section.pages %}
+      <article class="stream-entry">
+        <div class="stream-entry__meta">
+          <p class="meta">{% if page.date %}{{ page.date }}{% else %}Undated{% endif %}</p>
+          {% if page.taxonomies and page.taxonomies.categories and page.taxonomies.categories | length > 0 %}
+            <p class="chip">{{ page.taxonomies.categories[0] }}</p>
+          {% endif %}
+        </div>
+
+        <h2><a href="{{ page.permalink }}">{{ page.title }}</a></h2>
+
+        {% if page.description %}
+          <p class="stream-entry__copy">{{ page.description }}</p>
+        {% endif %}
+
+        {% if page.taxonomies and page.taxonomies.tags and page.taxonomies.tags | length > 0 %}
+          <div class="tag-row">
+            {% for tag in page.taxonomies.tags %}
+              <span class="chip chip--muted">{{ tag }}</span>
+            {% endfor %}
+          </div>
+        {% endif %}
+      </article>
+    {% endfor %}
+  </section>
+
+  {% if paginator %}
+    <nav class="pagination" aria-label="Pagination">
+      {% if paginator.previous %}
+        <a class="pagination__link" href="{{ paginator.previous }}">Newer</a>
+      {% else %}
+        <span class="pagination__link pagination__link--disabled">Newer</span>
+      {% endif %}
+
+      <p class="pagination__status">Page {{ paginator.current_index }} / {{ paginator.number_pagers }}</p>
+
+      {% if paginator.next %}
+        <a class="pagination__link" href="{{ paginator.next }}">Older</a>
+      {% else %}
+        <span class="pagination__link pagination__link--disabled">Older</span>
+      {% endif %}
+    </nav>
+  {% endif %}
+{% endblock center_content %}

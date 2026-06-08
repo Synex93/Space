@@ -1,0 +1,96 @@
+{% set nav_posts = get_section(path="_index.md") %} {% set site_meta_items =
+config.extra.site_meta_left | default(value=[]) %}
+
+<aside class="rail rail-left">
+    <div class="panel-block panel-block--tight">
+        <p class="panel-label">Navigation</p>
+        <nav class="rail-nav" aria-label="Site navigation">
+            <a class="rail-nav__item" href="{{ get_url(path='@/_index.md') }}">
+                <span>Home</span>
+                <span class="rail-nav__meta">01</span>
+            </a>
+            <a
+                class="rail-nav__item"
+                href="{{ get_url(path='@/archives/_index.md') }}"
+            >
+                <span>Archives</span>
+                <span class="rail-nav__meta">02</span>
+            </a>
+
+            <a
+                class="rail-nav__item"
+                href="{{ get_url(path='@/pages/links.md') }}"
+            >
+                <span>Links</span>
+                <span class="rail-nav__meta">03</span>
+            </a>
+            <a
+                class="rail-nav__item"
+                href="{{ get_url(path='@/pages/about.md') }}"
+            >
+                <span>About</span>
+                <span class="rail-nav__meta">04</span>
+            </a>
+        </nav>
+    </div>
+
+    <div class="panel-block">
+        <p class="panel-label">Search</p>
+        <form class="search-box" action="#" method="get" data-site-search-form>
+            <label class="sr-only" for="site-search">Search</label>
+            <input
+                id="site-search"
+                type="search"
+                placeholder="Search notes, posts, tags"
+                aria-label="Search notes, posts, tags"
+                autocomplete="off"
+                data-site-search-input
+            />
+        </form>
+    </div>
+
+    {% if nav_posts.pages %}
+    <div
+        class="panel-block panel-block--quick-list"
+        data-quick-list
+        data-search-index-url="{{ get_url(path='search_index.en.json') }}"
+    >
+        <div class="quick-list__head">
+            <p class="panel-label" data-quick-list-label>Discovery</p>
+        </div>
+
+        <div class="quick-list__body">
+            <div class="mini-list" data-quick-list-items aria-live="polite">
+                {% for page in nav_posts.pages %}
+                <a
+                    class="mini-list__item"
+                    href="{{ page.permalink }}"
+                    data-quick-list-item
+                    data-title="{{ page.title }}"
+                    data-url="{{ page.permalink }}"
+                    data-date="{% if page.date %}{{ page.date }}{% else %}Undated{% endif %}"
+                    data-description="{% if page.description %}{{ page.description }}{% endif %}"
+                    data-search-text="{{ page.title }} {% if page.description %}{{ page.description }}{% endif %} {% if page.taxonomies and page.taxonomies.categories %}{% for category in page.taxonomies.categories %}{{ category }} {% endfor %}{% endif %} {% if page.taxonomies and page.taxonomies.tags %}{% for tag in page.taxonomies.tags %}{{ tag }} {% endfor %}{% endif %}"
+                    {%
+                    if
+                    loop.index
+                >
+                    4 %}hidden{% endif %} >
+                    <strong>{{ page.title }}</strong>
+                    <span
+                        >{% if page.date %}{{ page.date }}{% else %}Undated{%
+                        endif %}</span
+                    >
+                </a>
+                {% endfor %}
+
+                <p class="quick-list__empty" data-quick-list-empty hidden>
+                    No matching posts.
+                </p>
+            </div>
+
+            <p class="quick-list__more" data-quick-list-more hidden></p>
+        </div>
+    </div>
+    {% endif %} {% include "partials/space_site_meta.html" %}
+</aside>
